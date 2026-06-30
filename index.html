@@ -14,7 +14,7 @@
 aside{background:linear-gradient(180deg,var(--navy),#0d2438);color:#fff;padding:18px 14px;display:flex;flex-direction:column}
 .logo{height:43px;background:#fff;border-radius:9px;padding:8px 11px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;color:var(--navy);letter-spacing:.5px}
 .workspace{padding:15px 8px 18px}.workspace small{font-size:10px;color:#8598ad}.workspace b{font-size:14px;display:block;margin-top:4px}
-.nav button{border:0;background:transparent;color:#acbbca;width:100%;height:45px;border-radius:9px;padding:0 10px;margin:2px 0;display:flex;align-items:center;gap:10px;text-align:left;font-size:13px;transition:.15s}
+.nav{flex:1;overflow-y:auto}.nav button{border:0;background:transparent;color:#acbbca;width:100%;height:45px;border-radius:9px;padding:0 10px;margin:2px 0;display:flex;align-items:center;gap:10px;text-align:left;font-size:13px;transition:.15s}
 .nav button:hover{background:rgba(255,255,255,.05);color:#fff}
 .nav button.active{background:rgba(226,195,127,.13);color:#fff;border:1px solid rgba(226,195,127,.17)}
 .ico{width:25px;height:25px;border:1px solid rgba(255,255,255,.13);border-radius:7px;color:var(--gold2);display:grid;place-items:center;font-size:9px;font-weight:800;flex:none}
@@ -81,6 +81,19 @@ main{min-width:0;display:flex;flex-direction:column}
 .twin-stat-item{text-align:center}
 .twin-stat-item b{font-size:18px;color:var(--gold2);display:block}.twin-stat-item span{font-size:9px;color:#8598ad}
 
+/* ===== 模态对话框（分身汇报）===== */
+.modal-overlay{position:fixed;inset:0;background:rgba(7,21,34,.62);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;z-index:100}
+.modal-overlay.show{display:flex}
+.modal-box{width:600px;max-width:92vw;max-height:84vh;background:#fff;border-radius:14px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.modal-head{background:linear-gradient(135deg,var(--navy),var(--navy3));color:#fff;padding:15px 18px;display:flex;align-items:center;gap:12px}
+.modal-avatar{width:42px;height:42px;border-radius:10px;background:linear-gradient(135deg,var(--gold),var(--gold3));display:grid;place-items:center;font-weight:800;font-size:14px;color:#25190a}
+.modal-head b{font-size:14px}.modal-head span{display:block;font-size:10px;color:#aebfce;margin-top:3px}
+.modal-close{margin-left:auto;background:transparent;border:0;color:#fff;font-size:24px;cursor:pointer;line-height:1;padding:0 4px}
+.modal-chat{flex:1;overflow:auto;padding:16px;background:#f8f9fa}
+.modal-quick{padding:12px;border-top:1px solid var(--line);display:flex;gap:8px;flex-wrap:wrap;background:#fff}
+.modal-quick button{height:32px;border:1px solid var(--line);background:#fff;border-radius:8px;padding:0 12px;font-size:11px;cursor:pointer;transition:.15s}
+.modal-quick button:hover{border-color:var(--gold2);background:#fff9ec;color:var(--amber)}
+
 /* ===== 想法转化流程 ===== */
 .flow-chain{display:grid;grid-template-columns:1fr 42px 1fr 42px 1fr 42px 1fr;align-items:stretch;margin-bottom:13px;padding:13px;gap:0}
 .flow-box{border:1px solid var(--line);border-radius:10px;padding:11px;background:#fbfcfd}
@@ -116,6 +129,7 @@ main{min-width:0;display:flex;flex-direction:column}
 .matter-card small{font-size:8.5px;color:#8a96a5}
 .matter-actions{display:flex;justify-content:space-between;align-items:center;margin-top:7px}
 .matter-actions span{font-size:9px;color:var(--green)}
+.matter-quote{background:#f6f8fa;border-left:3px solid var(--gold2);padding:6px 8px;border-radius:0 6px 6px 0;margin-top:6px;font-size:9.5px;color:#5a6678;line-height:1.5;font-style:italic}
 
 /* ===== 任务执行三栏 ===== */
 .work-grid{display:grid;grid-template-columns:270px minmax(500px,1fr) 310px;gap:11px;height:calc(100vh - 145px);min-height:590px}
@@ -125,6 +139,17 @@ main{min-width:0;display:flex;flex-direction:column}
 .context{padding:13px;overflow:auto}
 .brief{background:#f6f8fa;border-radius:9px;padding:11px}.brief small{font-size:9.5px;color:var(--sub)}.brief p{font-size:11.5px;line-height:1.55;margin:5px 0 0}
 .source{border:1px solid var(--line);border-radius:8px;padding:8px;margin-top:7px}.source b{font-size:10.5px}.source span{font-size:9px;color:var(--sub);display:block;margin-top:3px}
+
+/* 知识库引用 */
+.kb-ref{border:1px solid var(--line);border-radius:8px;padding:9px;margin-top:8px}
+.kb-ref-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.kb-ref-head b{font-size:10.5px}.kb-ref-head span{font-size:8.5px;color:var(--sub)}
+.kb-ref-row{display:flex;justify-content:space-between;align-items:center;font-size:10px;padding:5px 0;border-top:1px solid #eef0f2}
+.kb-ref-row:first-of-type{border:0}
+.kb-ref-row .lbl{color:var(--ink);font-weight:600}
+.kb-ref-row .tag{font-size:8px;padding:2px 6px;border-radius:4px;background:var(--bluebg);color:var(--blue);font-weight:700}
+.kb-ref-row .tag.personal{background:var(--purplebg);color:var(--purple)}
+.kb-ref-row .tag.project{background:var(--amberbg);color:var(--amber)}
 
 /* ===== AI对话 ===== */
 .chat-head{height:49px;background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:0 13px;display:flex;align-items:center;justify-content:space-between}
@@ -138,6 +163,8 @@ main{min-width:0;display:flex;flex-direction:column}
 .bubble{border:1px solid var(--line);border-radius:5px 12px 12px 12px;padding:10px 11px;font-size:12px;line-height:1.6;background:#fff}
 .user .bubble{background:#fff8e9;border-color:#e8d09e;border-radius:12px 5px 12px 12px}
 .run{background:#f6f8fa;border-radius:8px;padding:8px;margin-top:7px}.run b{font-size:10px}.run span{float:right;font-size:9px;color:var(--green)}
+.analysis{background:#f3efff;border-radius:8px;padding:8px;margin-top:7px;border-left:3px solid var(--purple)}
+.analysis b{font-size:10px;color:var(--purple)}.analysis p{font-size:9.5px;color:#5a4a7a;line-height:1.6;margin:4px 0 0}
 .artifact{border:1px solid #ddd3bf;background:#fffdf7;border-radius:9px;padding:9px;margin-top:8px;display:grid;grid-template-columns:34px 1fr auto;gap:8px;align-items:center}
 .doc{width:34px;height:34px;border-radius:8px;background:var(--bluebg);color:var(--blue);display:grid;place-items:center;font-size:8px;font-weight:800}
 .artifact b{font-size:10.5px}.artifact small{font-size:9px;color:var(--sub);display:block;margin-top:3px}
@@ -145,6 +172,16 @@ main{min-width:0;display:flex;flex-direction:column}
 .compose{border:1px solid #d5dbe1;border-radius:10px;padding:8px}
 .compose textarea{width:100%;height:37px;border:0;outline:0;resize:none;font-size:11.5px}
 .compose-actions{display:flex;justify-content:space-between}
+
+/* 缰绳校验区 */
+.rein-check{border:1px solid var(--line);border-radius:9px;padding:9px;margin-top:8px}
+.rein-check-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.rein-check-head b{font-size:10.5px}.rein-check-head span{font-size:8.5px;color:var(--sub)}
+.rein-check-item{display:flex;align-items:flex-start;gap:7px;padding:6px 0;border-top:1px solid #eef0f2;font-size:9.5px;color:var(--sub);line-height:1.5}
+.rein-check-item:first-of-type{border:0}
+.rein-check-item .dot{width:7px;height:7px;border-radius:50%;background:var(--green);margin-top:4px;flex:none}
+.rein-check-item.warn .dot{background:var(--amber)}
+.rein-check-item b{color:var(--ink);font-size:10px}
 
 /* ===== Agent群 ===== */
 .agents{padding:12px;overflow:auto}
@@ -168,11 +205,70 @@ main{min-width:0;display:flex;flex-direction:column}
 .twin-source b,.judgment b,.agent-squad b{font-size:10.5px}
 .twin-source p,.judgment p,.agent-squad p{font-size:9.5px;color:var(--sub);line-height:1.5;margin:4px 0 0}
 
-/* ===== 缰绳 ===== */
-.rein{border:1px solid var(--line);border-radius:9px;padding:10px;margin-top:8px;display:grid;grid-template-columns:1fr auto;gap:8px;align-items:flex-start}
-.rein.active{border-color:var(--gold2);background:#fff9ec}
-.rein b{font-size:11px}.rein p{font-size:9.5px;color:var(--sub);line-height:1.5;margin:4px 0 0}
-.rein-tag{font-size:8px;border-radius:5px;padding:3px 6px;background:var(--amberbg);color:var(--amber);font-weight:700;white-space:nowrap}
+/* ===== 缰绳管理（可展开）===== */
+.rein-section{padding:15px;margin-top:11px}
+.rein-section-head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px}
+.rein-section-head .card-title{font-size:15px}
+.rein-section-head p{font-size:11px;color:var(--sub);line-height:1.55;margin:5px 0 0;max-width:560px}
+.rein-card{border:1px solid var(--line);border-radius:11px;margin-top:9px;overflow:hidden;transition:.15s}
+.rein-card.expanded{border-color:var(--gold2);box-shadow:0 4px 14px rgba(194,154,85,.12)}
+.rein-head{padding:12px;cursor:pointer;display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center}
+.rein-head:hover{background:#fafbfc}
+.rein-head b{font-size:12px}.rein-head p{font-size:10px;color:var(--sub);margin:4px 0 0}
+.rein-meta{display:flex;gap:7px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.rein-confidence{font-size:9px;font-weight:700;padding:3px 7px;border-radius:6px;background:var(--greenbg);color:var(--green)}
+.rein-source-tag{font-size:8.5px;color:var(--sub);background:#eef2f6;padding:3px 6px;border-radius:5px}
+.rein-toggle{font-size:14px;color:var(--sub);transition:.2s}
+.rein-card.expanded .rein-toggle{transform:rotate(180deg)}
+.rein-body{display:none;padding:11px 12px 12px;border-top:1px solid #eef0f2;background:#fcfcfd}
+.rein-card.expanded .rein-body{display:block}
+.rein-rule{font-size:10px;color:var(--sub);line-height:1.6;padding:6px 0;border-bottom:1px dashed #eef0f2}
+.rein-rule:last-child{border:0}
+.rein-rule b{color:var(--ink);font-size:10.5px}
+
+/* ===== 主动汇报对话区 ===== */
+.twin-chat-card{padding:0;margin-top:11px;overflow:hidden}
+.twin-chat-head{padding:13px 15px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:flex-start}
+.twin-chat-head .card-title{font-size:15px}
+.twin-chat-head p{font-size:11px;color:var(--sub);line-height:1.55;margin:5px 0 0;max-width:560px}
+.twin-chat-body{padding:15px;background:#f8f9fa}
+.twin-chat-msg{margin-bottom:12px;display:flex;gap:9px}
+.twin-chat-avatar{width:32px;height:32px;border-radius:8px;background:linear-gradient(135deg,var(--gold),var(--gold3));display:grid;place-items:center;font-weight:800;font-size:11px;color:#25190a;flex:none}
+.twin-chat-bubble{background:#fff;border:1px solid var(--line);border-radius:5px 12px 12px 12px;padding:10px 12px;font-size:11.5px;line-height:1.65;max-width:80%}
+.twin-chat-bubble b{color:var(--ink)}
+.twin-chat-quick{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}
+.twin-chat-quick button{height:30px;border:1px solid var(--line);background:#fff;border-radius:7px;padding:0 11px;font-size:10.5px;cursor:pointer;transition:.15s}
+.twin-chat-quick button:hover{border-color:var(--gold2);background:#fff9ec;color:var(--amber)}
+
+/* ===== 知识库分级管理 ===== */
+.kb-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:11px;margin-top:11px}
+.kb-card{padding:16px;text-align:center}
+.kb-icon{width:44px;height:44px;border-radius:11px;margin:0 auto 9px;display:grid;place-items:center;font-size:20px}
+.kb-icon.lock{background:var(--purplebg);color:var(--purple)}
+.kb-icon.half{background:var(--amberbg);color:var(--amber)}
+.kb-icon.open{background:var(--greenbg);color:var(--green)}
+.kb-card b{font-size:13px;display:block}
+.kb-count{font-size:22px;font-weight:800;color:var(--gold3);margin:8px 0}
+.kb-card p{font-size:10px;color:var(--sub);line-height:1.5}
+.kb-scope{font-size:9px;color:var(--sub);margin-top:8px;padding-top:8px;border-top:1px solid #eef0f2}
+
+/* ===== 决策机制面板 ===== */
+.decision-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:11px;margin-top:11px}
+.decision-col{padding:14px;border-top:3px solid}
+.decision-col.green{border-top-color:var(--green)}
+.decision-col.yellow{border-top-color:var(--amber)}
+.decision-col.red{border-top-color:var(--red)}
+.decision-light{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700}
+.decision-light i{width:11px;height:11px;border-radius:50%;font-style:normal}
+.decision-col.green .decision-light i{background:var(--green);box-shadow:0 0 0 3px var(--greenbg)}
+.decision-col.yellow .decision-light i{background:var(--amber);box-shadow:0 0 0 3px var(--amberbg)}
+.decision-col.red .decision-light i{background:var(--red);box-shadow:0 0 0 3px var(--redbg)}
+.decision-count{font-size:20px;font-weight:800;margin:10px 0 4px}
+.decision-col.green .decision-count{color:var(--green)}
+.decision-col.yellow .decision-count{color:var(--amber)}
+.decision-col.red .decision-count{color:var(--red)}
+.decision-item{font-size:10px;color:var(--sub);line-height:1.55;padding:6px 0;border-top:1px solid #eef0f2}
+.decision-item:first-of-type{border:0}
 
 /* ===== 每日汇报 ===== */
 .report-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:11px;margin-top:11px}
@@ -206,14 +302,14 @@ main{min-width:0;display:flex;flex-direction:column}
 
 /* ===== 编排链 ===== */
 .orchestration{padding:14px;margin-top:11px}
-.orchestration-chain{display:grid;grid-template-columns:1fr 28px 1fr 28px 1.15fr 28px 1fr;align-items:stretch;margin-top:11px}
+.orchestration-chain{display:grid;align-items:stretch;margin-top:11px}
 .orch-node{border:1px solid var(--line);border-radius:10px;padding:11px;background:#fbfcfd}
 .orch-node.primary{border-color:#dfc48c;background:#fff9ec}
 .orch-node b{font-size:11px}.orch-node p{font-size:9.5px;color:var(--sub);line-height:1.5;margin:4px 0 0}
 .orch-arrow{display:grid;place-items:center;color:#a0a9b4}
 
 /* ===== Toast ===== */
-.toast{position:fixed;left:50%;bottom:25px;transform:translateX(-50%) translateY(25px);background:var(--navy);color:#fff;border:1px solid rgba(226,195,127,.28);border-radius:9px;padding:11px 15px;font-size:11px;opacity:0;pointer-events:none;transition:.22s;z-index:80}
+.toast{position:fixed;left:50%;bottom:25px;transform:translateX(-50%) translateY(25px);background:var(--navy);color:#fff;border:1px solid rgba(226,195,127,.28);border-radius:9px;padding:11px 15px;font-size:11px;opacity:0;pointer-events:none;transition:.22s;z-index:120}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
 /* ===== 我的工作看板 ===== */
@@ -241,29 +337,65 @@ main{min-width:0;display:flex;flex-direction:column}
 /* ===== 工作流 ===== */
 .work-flow{display:grid;grid-template-columns:1fr 42px 1fr 42px 1fr;align-items:stretch;margin-bottom:13px;padding:13px}
 
-/* ===== 会议步骤 ===== */
-.meeting-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:11px;margin-bottom:12px}
-.meeting-step{border:1px solid var(--line);border-radius:9px;padding:9px;background:#fafbfc}
-.meeting-step b{display:block;font-size:11px}.meeting-step span{display:block;font-size:9px;color:var(--sub);margin-top:3px}
-.meeting-step.done{background:var(--greenbg);border-color:#c9e5d7}
-.meeting-step.active{background:#fff7e6;border-color:#dfc48c}
+/* ===== Agent协作室 ===== */
+.chatroom-grid{display:grid;grid-template-columns:230px minmax(480px,1fr) 340px;gap:11px;height:calc(100vh - 145px);min-height:600px}
+.member-list{padding:12px;overflow:auto}
+.member-list-head{font-size:11px;font-weight:800;color:var(--sub);margin-bottom:9px;padding:0 4px}
+.member{display:grid;grid-template-columns:32px 1fr auto;gap:9px;align-items:center;padding:9px;border-radius:9px;margin-bottom:5px;border:1px solid transparent;transition:.15s}
+.member:hover{background:#f6f8fa;border-color:var(--line)}
+.member-avatar{width:32px;height:32px;border-radius:8px;display:grid;place-items:center;font-weight:800;font-size:11px;color:#fff}
+.member-avatar.human{background:linear-gradient(135deg,var(--gold),var(--gold3));color:#25190a}
+.member-avatar.agent{background:linear-gradient(135deg,var(--navy),var(--navy3))}
+.member b{font-size:11px;display:block}.member span{display:block;font-size:9px;color:var(--sub);margin-top:2px}
+.member-right{display:flex;flex-direction:column;align-items:flex-end;gap:3px}
+.member-status{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 2px var(--greenbg)}
+.member-status.offline{background:#c4ccd6;box-shadow:0 0 0 2px #eef0f2}
+.role-tag{font-size:8px;border-radius:5px;padding:2px 5px;background:var(--bluebg);color:var(--blue);font-weight:700;white-space:nowrap}
+.role-tag.agent{background:var(--purplebg);color:var(--purple)}
 
-/* ===== 路由结果 ===== */
-.route-layout{display:grid;grid-template-columns:minmax(700px,1fr) 310px;gap:11px}
-.route-group{border:1px solid var(--line);border-radius:11px;padding:12px;margin-top:10px}
-.route-group-head{display:flex;align-items:flex-start;justify-content:space-between}
-.route-group-head h3{font-size:13px;margin:0}.route-group-head p{font-size:10px;color:var(--sub);margin:4px 0 0}
-.route-row{display:grid;grid-template-columns:minmax(220px,1.35fr) minmax(150px,.8fr) minmax(150px,.8fr);gap:8px;align-items:center;border-top:1px solid #eef0f2;padding:10px 0}
-.route-row b{font-size:11px}.route-row span{font-size:9.5px;color:var(--sub);display:block;margin-top:3px}
-.route-destination{border-radius:8px;background:#f4f6f8;padding:8px}
-.definition-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:7px;margin-top:9px}
-.definition-field{border:1px solid var(--line);border-radius:8px;padding:8px}
-.definition-field label{display:block;font-size:8.5px;color:var(--sub)}
-.definition-field b{display:block;font-size:10px;margin-top:3px}
-.definition-field.missing{background:var(--amberbg);border-color:#ead8ac}
-.ability-note{border-left:3px solid var(--gold);padding:8px 10px;background:#fffaf0;border-radius:0 8px 8px 0;margin-top:9px}
-.ability-note b{font-size:11px}.ability-note p{font-size:9.5px;color:var(--sub);line-height:1.5;margin:4px 0 0}
+.cr-chat{display:flex;flex-direction:column;overflow:hidden}
+.cr-chat-head{height:49px;border-bottom:1px solid var(--line);padding:0 13px;display:flex;align-items:center;justify-content:space-between;flex:none}
+.cr-chat-head b{font-size:12px}.cr-chat-head span{font-size:9.5px;color:var(--sub)}
+.cr-msgs{flex:1;overflow:auto;padding:14px;background:#f7f8fa}
+.cr-msg{margin-bottom:14px;display:flex;gap:9px}
+.cr-msg.self{flex-direction:row-reverse}
+.cr-msg-avatar{width:30px;height:30px;border-radius:7px;display:grid;place-items:center;font-weight:800;font-size:9px;color:#fff;flex:none}
+.cr-msg-avatar.human{background:linear-gradient(135deg,var(--gold),var(--gold3));color:#25190a}
+.cr-msg-avatar.agent{background:linear-gradient(135deg,var(--navy),var(--navy3))}
+.cr-msg-body{max-width:74%}
+.cr-msg-meta{font-size:9px;color:var(--sub);margin-bottom:4px}
+.cr-msg.self .cr-msg-meta{text-align:right}
+.cr-msg-bubble{background:#fff;border:1px solid var(--line);border-radius:5px 12px 12px 12px;padding:10px 12px;font-size:11.5px;line-height:1.65}
+.cr-msg.self .cr-msg-bubble{background:#fff8e9;border-color:#e8d09e;border-radius:12px 5px 12px 12px}
+.cr-msg-bubble .mention{color:var(--blue);font-weight:700}
+.file-card{margin-top:8px;border:1px solid #ddd3bf;background:#fffdf7;border-radius:9px;padding:9px;display:grid;grid-template-columns:30px 1fr auto;gap:8px;align-items:center}
+.file-card .doc{width:30px;height:30px;font-size:7px}
+
+.cr-input{padding:11px;border-top:1px solid var(--line);flex:none}
+.cr-compose{border:1px solid #d5dbe1;border-radius:10px;padding:8px}
+.cr-compose textarea{width:100%;height:40px;border:0;outline:0;resize:none;font-size:11.5px;padding:2px}
+.cr-compose-actions{display:flex;justify-content:space-between;align-items:center;margin-top:6px}
+.cr-tools{display:flex;gap:6px}
+
+/* 文件审阅面板 */
+.review-panel{padding:13px;overflow:auto}
+.review-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.review-head b{font-size:12px}
+.diff-block{border:1px solid var(--line);border-radius:9px;margin-bottom:9px;overflow:hidden}
+.diff-head{background:#f6f8fa;padding:8px 10px;font-size:10px;color:var(--sub);display:flex;justify-content:space-between;align-items:center}
+.diff-head b{color:var(--ink);font-size:10.5px}
+.diff-line{padding:7px 10px;font-size:10px;line-height:1.55;border-top:1px solid #eef0f2;font-family:"Consolas",monospace}
+.diff-line.removed{background:#fff0f1;color:var(--red)}
+.diff-line.added{background:#eaf6ef;color:var(--green)}
+.diff-line .lbl{font-size:8px;color:var(--sub);margin-right:6px;font-family:inherit}
+.review-comment{border-left:3px solid var(--gold);background:#fffaf0;padding:8px 10px;border-radius:0 8px 8px 0;margin-top:8px}
+.review-comment b{font-size:10px}.review-comment p{font-size:9.5px;color:var(--sub);margin:3px 0 0;line-height:1.5}
+.review-comment small{font-size:8.5px;color:var(--muted);display:block;margin-top:4px}
+.review-actions{display:flex;gap:8px;margin-top:12px}
+.review-actions .btn{flex:1;height:34px;font-size:11px}
+
 .source-scope{display:inline-flex;font-size:8px;border-radius:5px;padding:3px 5px;background:#eef2f6;color:#617084;margin-top:5px}
+.section-title{font-size:15px;font-weight:800;margin:14px 0 2px}.section-sub{font-size:11px;color:var(--sub);line-height:1.55;margin:0 0 10px;max-width:680px}
 </style>
 </head>
 <body>
@@ -278,6 +410,7 @@ main{min-width:0;display:flex;flex-direction:column}
 <button data-view="work"><span class="ico">工</span>我的工作</button>
 <button data-view="workbench"><span class="ico">执</span>任务执行</button>
 <button data-view="twin"><span class="ico">分</span>数字分身</button>
+<button data-view="chatroom"><span class="ico">协</span>Agent协作室</button>
 <button data-view="project"><span class="ico">项</span>项目协作</button>
 <button data-view="results"><span class="ico">果</span>成果中心</button>
 <button data-view="cockpit" id="cockpitNav" style="display:none"><span class="ico">全</span>管理驾驶舱</button>
@@ -303,6 +436,22 @@ main{min-width:0;display:flex;flex-direction:column}
 <div class="content" id="content"></div>
 </main>
 </div>
+<!-- 分身汇报模态对话框 -->
+<div class="modal-overlay" id="twinModal">
+<div class="modal-box">
+<div class="modal-head">
+<div class="modal-avatar">分</div>
+<div><b>文化板块负责人数字分身</b><span>主动汇报 · 可实时保持对话</span></div>
+<button class="modal-close" id="modalClose">×</button>
+</div>
+<div class="modal-chat" id="modalChat"></div>
+<div class="modal-quick" id="modalQuick">
+<button data-ask="risk">展开说说风险</button>
+<button data-ask="progress">项目进度如何</button>
+<button data-ask="opportunity">有什么新机会</button>
+</div>
+</div>
+</div>
 <div class="toast" id="toast"></div>
 <script>
 // ===== 全局状态 =====
@@ -312,8 +461,13 @@ const state = {
   recording: false,
   timer: null,
   seconds: 0,
-  mattersVisible: false,  // 想法转化页 AI 识别事项区是否显示
-  chatMode: 'fast'        // 极速 / 深度
+  mattersVisible: false,   // 想法转化页 AI 识别事项区是否显示
+  chatMode: 'fast',        // 极速 / 深度
+  twinModalMsgs: [],       // 首页分身汇报模态对话消息
+  twinReportMsgs: [],      // 数字分身页主动汇报对话消息
+  twinReportAsked: {},     // 数字分身页追问是否已点击
+  expandedReins: {},       // 缰绳展开状态
+  chatroomMsgs: []         // Agent协作室消息
 };
 
 // 角色配置
@@ -326,9 +480,34 @@ const roles = {
 // 页面标题映射（用于面包屑）
 const viewTitles = {
   home: '工作首页', capture: '想法转化', work: '我的工作',
-  workbench: '任务执行', twin: '数字分身', project: '项目协作',
-  results: '成果中心', cockpit: '管理驾驶舱'
+  workbench: '任务执行', twin: '数字分身', chatroom: 'Agent协作室',
+  project: '项目协作', results: '成果中心', cockpit: '管理驾驶舱'
 };
+
+// 分身汇报模态的追问回复
+const modalReplies = {
+  risk: '主要风险有 2 项：\n1. 权利边界清单已超 24h 未确认，将直接影响公司建制 PPT 对外呈现进度，建议今日内完成确认；\n2. 品牌合作方案 V1 中有 1 处披露可能超出授权范围，已标注待复核，已转交权利 Agent 核查。',
+  progress: '公司建制 PPT 已完成 V2 版本，整体进度 62%，3 项待确认信息已标注。权利清单 v3 已就绪。预计 09-20 可对外呈现。下游对外呈现环节无阻塞风险，前提是今日完成权利边界确认。',
+  opportunity: '今日新增 1 项机会：敦煌公益专项基金。洪总在 06-16 会议提及，分身评估具备战略跟踪价值，但当前资源不建议立即启动，已纳入机会池跟踪。另有 1 项潜在品牌合作机会正在初筛。'
+};
+
+// 数字分身页主动汇报的追问回复
+const twinReportReplies = {
+  risk: '风险详情：\n1. 权利边界清单——商务授权负责人已提交 v3，但文化板块负责人超 24h 未确认，将阻塞 PPT 对外呈现环节，建议优先处理；\n2. 内容越界——V1 初稿第 3 页提及合作方名称未获授权，已转交权利 Agent 核查，V2 已修正。\n建议优先处理第 1 项，避免影响 09-20 对外呈现节点。',
+  progress: '公司建制与 9 月对外呈现项目整体进度 62%。立项、定义、生产阶段已完成，当前处于内容生产收尾。待确认：负责人预算、公司定位表述。下游对外呈现需在 09-20 前完成，目前节奏可控。',
+  opportunity: '今日新增 1 项机会：敦煌公益专项基金。洪总在 06-16 会议提及，分身评估具备战略跟踪价值，但当前资源不建议立即启动，已纳入机会池跟踪。另有 1 项潜在品牌合作机会正在初筛，待语料充足后正式评估。'
+};
+
+// Agent协作室初始消息
+const initChatroomMsgs = [
+  { who: 'human', name: '文化板块负责人', text: '<span class="mention">@参谋长</span> 帮我把 06-16 会议整理成可交付的方案', time: '14:02' },
+  { who: 'agent', name: '参谋长', text: '收到，我来编排。需要调用：1.会议语料解析 2.权利边界检查 3.PPT 生成。预计 5 分钟完成。', time: '14:02' },
+  { who: 'agent', name: '参谋长', text: '方案 V1 已生成，请审阅。', file: { name: '公司建制PPT V1', type: 'PPT', meta: '基于会议语料与权利清单生成' }, time: '14:07' },
+  { who: 'human', name: '文化板块负责人', text: '<span class="mention">@权利Agent</span> 权利边界有没有问题？', time: '14:10' },
+  { who: 'agent', name: '权利Agent', text: '发现 2 处潜在越界：\n1. 第 3 页提及合作方名称未获授权；\n2. 第 7 页财务数据需确认披露权限。\n建议修改后提交。', time: '14:11' },
+  { who: 'human', name: '文化板块负责人', text: '<span class="mention">@参谋长</span> 修改后重新生成', time: '14:15' },
+  { who: 'agent', name: '参谋长', text: 'V2 已生成，已修正 2 处越界问题。', file: { name: '公司建制PPT V2', type: 'PPT', meta: '已修正第3页合作方披露、第7页财务数据' }, time: '14:19' }
+];
 
 // DOM 元素引用
 const content    = document.getElementById('content');
@@ -341,6 +520,9 @@ const roleName   = document.getElementById('roleName');
 const roleScope  = document.getElementById('roleScope');
 const roleAvatar = document.getElementById('roleAvatar');
 const cockpitNav = document.getElementById('cockpitNav');
+const twinModal  = document.getElementById('twinModal');
+const modalChat  = document.getElementById('modalChat');
+const modalClose = document.getElementById('modalClose');
 
 // ===== Toast 提示（2 秒后消失）=====
 let toastTimer = null;
@@ -365,7 +547,7 @@ const views = {
   <div class="hero">
     <div>
       <h1>下午好，${roles[state.role].name}</h1>
-      <p>不用理解复杂流程。你只要提供材料、说清想完成什么，AI 会自动准备上下文、调用能力并给出下一步。</p>
+      <p>不用理解复杂流程。你只要提供材料、说清想完成什么，AI 会自动准备上下文、调用能力并给出下一步。数字分身会主动来找你汇报，可实时保持对话。</p>
     </div>
     <div class="ask-box">
       <textarea placeholder="说一句话，比如：把今天会议整理成可以交付的方案"></textarea>
@@ -383,7 +565,7 @@ const views = {
   <div class="twin-report">
     <div>
       <h3>数字分身今日汇报</h3>
-      <p>基于今日语料、任务推进和上游接力，主动汇总风险、机会与已处理事项。</p>
+      <p>作为老板，数字分身应先来汇报情况，可实时保持对话——点击下方按钮进入汇报对话。</p>
       <div class="twin-stat">
         <div class="twin-stat-item"><b>2</b><span>风险预警</span></div>
         <div class="twin-stat-item"><b>1</b><span>新机会</span></div>
@@ -445,6 +627,7 @@ const views = {
       <div class="card-title">AI 提醒</div>
       <div class="notice"><b>权利清单边界更新</b><p>商务授权负责人新增 2 条合作边界，涉及你的方案需复核。</p></div>
       <div class="notice"><b>上游成果已交付</b><p>品牌合作方案上游版本已提交，可在任务执行中直接接力。</p></div>
+      <div class="notice"><b>分身主动汇报待查看</b><p>数字分身检测到 2 项风险，建议点击"听分身汇报"了解详情。</p></div>
     </div>
   </div>
 </div>`,
@@ -455,16 +638,16 @@ const views = {
   <div class="page-head">
     <div>
       <h1>想法转化</h1>
-      <p>录制会议、导入资料或直接说想法；AI 整理后由你确认是否形成任务。</p>
+      <p>录制会议、导入资料或直接说想法；AI 整理后由你确认是否形成任务。核心流程：想法 → 事项 → 项目 → 任务。</p>
     </div>
   </div>
 
   <div class="card flow-chain">
     <div class="flow-box active"><b>语料采集</b><p>录音 / 导入妙记 / 上传资料 / 直接输入</p></div>
     <div class="flow-arrow">→</div>
-    <div class="flow-box"><b>AI 识别事项</b><p>自动抽取行动项、风险项与机会项</p></div>
+    <div class="flow-box"><b>AI 识别分类</b><p>自动抽取行动项、风险项与机会项</p></div>
     <div class="flow-arrow">→</div>
-    <div class="flow-box"><b>人工确认</b><p>由你判断是否形成任务及去向</p></div>
+    <div class="flow-box"><b>人工确认筛选</b><p>由你判断是否形成任务及去向</p></div>
     <div class="flow-arrow">→</div>
     <div class="flow-box"><b>去向推进</b><p>进入任务 / 项目 / 机会池 / 归档</p></div>
   </div>
@@ -505,20 +688,23 @@ const views = {
 
   <div class="card" id="mattersArea" style="padding:14px;margin-top:11px;${state.mattersVisible ? '' : 'display:none'}">
     <div class="card-title">AI 识别事项（3 项）</div>
-    <p class="card-sub">已基于语料自动分类，请确认是否形成任务及去向。</p>
+    <p class="card-sub">已基于语料自动分类，每张事项卡包含 AI 分类、价值评判、建议去向与来源原话，请确认是否形成任务及去向。</p>
     <div class="matter-card">
       <div class="matter-top"><b>完成公司建制与 9 月对外呈现</b><span class="badge amber">行动建议</span></div>
-      <p>AI 建议：进入当前项目「公司建制与 9 月对外呈现」，由文化板块负责人推进 PPT。</p>
+      <p><b>价值评判：</b>高价值·直接影响对外呈现节点｜<b>建议去向：</b>进入当前项目「公司建制与 9 月对外呈现」，由文化板块负责人推进 PPT。</p>
+      <div class="matter-quote">来源原话："这次对外呈现要把公司建制讲清楚，权利边界也要先划好。" —— 洪总 · 06-16 会议</div>
       <div class="matter-actions"><small>来源：洪总 · 06-16 会议</small><span>可形成任务</span></div>
     </div>
     <div class="matter-card">
       <div class="matter-top"><b>建立权利与合作边界清单</b><span class="badge red">风险事项</span></div>
-      <p>AI 建议：由商务授权负责人形成清单，避免后续方案越界。</p>
+      <p><b>价值评判：</b>风险项·未划边界将导致方案越界｜<b>建议去向：</b>由商务授权负责人形成清单，避免后续方案越界。</p>
+      <div class="matter-quote">来源原话："权利边界也要先划好。" —— 洪总 · 06-16 会议</div>
       <div class="matter-actions"><small>来源：会议语料</small><span>可形成任务</span></div>
     </div>
     <div class="matter-card">
       <div class="matter-top"><b>敦煌公益专项基金</b><span class="badge blue">战略机会</span></div>
-      <p>AI 建议：暂不启动，进入机会池跟踪。</p>
+      <p><b>价值评判：</b>战略机会·当前资源不足｜<b>建议去向：</b>暂不启动，进入机会池跟踪。</p>
+      <div class="matter-quote">来源原话："敦煌公益专项基金这件事，先放一放，不急着启动。" —— 洪总 · 06-16 会议</div>
       <div class="matter-actions"><small>来源：洪总 · 06-16 会议</small><span>进入机会池</span></div>
     </div>
     <div style="margin-top:11px;display:flex;gap:8px;justify-content:flex-end">
@@ -602,7 +788,7 @@ const views = {
   <div class="page-head">
     <div>
       <h1>任务执行</h1>
-      <p>当前任务所需语料、项目边界和上游成果已经自动加载。</p>
+      <p>当前任务所需语料、项目边界和上游成果已经自动加载。支持极速 / 深度双模式。</p>
     </div>
     <span class="badge amber">私人工作空间</span>
   </div>
@@ -615,7 +801,15 @@ const views = {
         <div class="source"><b>会议语料</b><span>06-16 文化板块例会 · 42 分钟</span></div>
         <div class="source"><b>历史方案</b><span>上月战略复盘材料</span></div>
         <div class="source"><b>权利清单</b><span>商务授权负责人 v3</span></div>
-        <div class="notice" style="margin-top:10px"><b>边界保护</b><p>对外内容需符合权利清单，不得越界披露合作方信息。</p></div>
+
+        <div class="kb-ref">
+          <div class="kb-ref-head"><b>知识库引用</b><span>分级管理</span></div>
+          <div class="kb-ref-row"><span class="lbl">个人知识库</span><div><span class="tag personal">私人</span> 引用 12 条语料</div></div>
+          <div class="kb-ref-row"><span class="lbl">项目知识库</span><div><span class="tag project">项目</span> 引用 5 条</div></div>
+          <div class="kb-ref-row"><span class="lbl">企业知识库</span><div><span class="tag">共享</span> 引用 8 条</div></div>
+        </div>
+
+        <div class="notice" style="margin-top:10px"><b>边界保护</b><p>对外内容需符合权利清单，不得越界披露合作方信息。知识库分级引用已生效。</p></div>
       </div>
     </div>
 
@@ -647,12 +841,21 @@ const views = {
     </div>
 
     <div class="col">
-      <div class="col-head"><b>成果与状态</b><span>AI 编排中</span></div>
+      <div class="col-head"><b>缰绳校验与状态</b><span>${state.chatMode === 'fast' ? '极速模式' : '深度模式'}</span></div>
       <div class="agents">
-        <div class="chief"><b>AI 主管正在编排</b><p>已调度 3 个能力，1 项成果待你确认。</p></div>
+        <div class="chief"><b>AI 主管正在编排</b><p>已调度 ${state.chatMode === 'fast' ? '1' : '4'} 个能力，${state.chatMode === 'fast' ? '1' : '2'} 项成果待你确认。</p></div>
+
+        <div class="rein-check">
+          <div class="rein-check-head"><b>缰绳校验</b><span>本次触发 ${state.chatMode === 'fast' ? '2' : '4'} 条规则</span></div>
+          <div class="rein-check-item"><span class="dot"></span><div><b>战略意图转译</b><br>高层意图已转译为项目边界，通过。</div></div>
+          <div class="rein-check-item"><span class="dot"></span><div><b>产业内容判断</b><br>内容符合产业逻辑，通过。</div></div>
+          ${state.chatMode === 'deep' ? '<div class="rein-check-item warn"><span class="dot"></span><div><b>证据与风险边界</b><br>1 处披露需确认权利边界，已标注。</div></div><div class="rein-check-item"><span class="dot"></span><div><b>表达偏好校准</b><br>语气结构已对齐专家偏好，通过。</div></div>' : ''}
+        </div>
+
         <div class="ability"><b>洪总战略分身</b><span>提供战略意图转译与方向校准</span></div>
-        <div class="ability"><b>产业专家分身</b><span>提供产业内容判断与证据校验</span></div>
-        <div class="ability"><b>职能 Agent 群</b><span>内容传播 / 项目定义 / 权利边界</span></div>
+        ${state.chatMode === 'deep' ? '<div class="ability"><b>产业专家分身</b><span>提供产业内容判断与证据校验</span></div><div class="ability"><b>权利边界 Agent</b><span>校验对外披露是否越界</span></div>' : ''}
+        <div class="ability"><b>职能 Agent 群</b><span>内容传播 / 项目定义</span></div>
+
         <div class="versions">
           <div style="font-size:11px;font-weight:700;margin-bottom:4px">版本</div>
           <div class="version"><b>V1 · 建制主线</b><span>查看</span></div>
@@ -673,61 +876,174 @@ const views = {
   <div class="page-head">
     <div>
       <h1>数字分身工作区</h1>
-      <p>把真人专家的经验、判断规则和持续反馈沉淀为可被项目调用的认知能力。</p>
+      <p>把真人专家的经验、判断规则和持续反馈沉淀为可被项目调用的认知能力。核心：把洪总所有的思维变成缰绳。</p>
     </div>
     <span class="badge amber">真人授权后运行</span>
   </div>
 
+  <!-- a) twin-hero -->
   <div class="twin-hero">
     <div>
       <h2>文化板块负责人数字分身</h2>
-      <p>在授权范围内复用该专家的判断、表达和决策偏好；重大结论仍由真人确认。</p>
+      <p>在授权范围内复用该专家的判断、表达和决策偏好；重大结论仍由真人确认。分身会主动汇报，可实时保持对话。</p>
     </div>
     <div class="twin-metrics">
       <div class="twin-metric"><b>168</b><span>授权语料</span></div>
-      <div class="twin-metric"><b>21</b><span>稳定缰绳</span></div>
+      <div class="twin-metric"><b>4</b><span>稳定缰绳</span></div>
       <div class="twin-metric"><b>5</b><span>专属 Agent</span></div>
     </div>
   </div>
 
+  <!-- b) 编排链 -->
   <div class="card orchestration">
     <div class="card-title">编排链</div>
+    <p class="card-sub" style="margin-top:4px">真人提出任务 → AI 主管拆解 → 数字分身提供判断 → 职能 Agent 执行 → AI 主管汇总质检</p>
     <div class="orchestration-chain" style="grid-template-columns:1fr 24px 1fr 24px 1.1fr 24px 1fr 24px 1fr">
       <div class="orch-node"><b>真人提出任务</b><p>专家下发目标与边界</p></div>
       <div class="orch-arrow">→</div>
-      <div class="orch-node primary"><b>AI 主管拆解编排</b><p>分配能力与顺序</p></div>
+      <div class="orch-node primary"><b>AI 主管拆解编排</b><p>分配能力与执行顺序</p></div>
       <div class="orch-arrow">→</div>
-      <div class="orch-node"><b>数字分身提供判断</b><p>套用缰绳给出偏好</p></div>
+      <div class="orch-node"><b>数字分身提供判断</b><p>套用缰绳给出偏好与边界</p></div>
       <div class="orch-arrow">→</div>
-      <div class="orch-node"><b>职能 Agent 执行</b><p>产出具体内容</p></div>
+      <div class="orch-node"><b>职能 Agent 执行</b><p>产出具体内容与成果</p></div>
       <div class="orch-arrow">→</div>
       <div class="orch-node primary"><b>AI 主管汇总质检</b><p>合并成果并回传真人确认</p></div>
     </div>
   </div>
 
-  <div class="twin-grid">
-    <div class="card twin-panel">
-      <div class="card-title">经验与语料底座</div>
-      <div class="twin-source"><b>专家会议访谈</b><p>累计 168 段授权语料，覆盖战略与表达偏好。</p><span class="source-scope">授权范围：板块内</span></div>
-      <div class="twin-source"><b>历史项目成果</b><p>沉淀过往方案的判断依据与复盘结论。</p><span class="source-scope">授权范围：已交付项目</span></div>
-      <div class="twin-source"><b>真人修改复盘</b><p>专家对分身产出的修改记录，持续校准。</p><span class="source-scope">授权范围：实时回写</span></div>
+  <!-- c) 缰绳管理区 -->
+  <div class="card rein-section">
+    <div class="rein-section-head">
+      <div>
+        <div class="card-title">缰绳（思维规则）管理</div>
+        <p>把洪总所有的思维变成缰绳——这是数字分身的核心。每条缰绳来源于语料沉淀，决定分身如何判断与决策。</p>
+      </div>
+      <span class="badge amber">4 条稳定缰绳</span>
     </div>
-    <div class="card twin-panel">
-      <div class="card-title">可复用缰绳（判断规则）</div>
-      <div class="rein"><div><b>战略意图转译</b><p>把洪总的高层意图转译为可执行方向。</p></div><span class="rein-tag">缰绳</span></div>
-      <div class="rein"><div><b>产业内容判断</b><p>判断内容是否符合产业逻辑与证据要求。</p></div><span class="rein-tag">缰绳</span></div>
-      <div class="rein"><div><b>证据风险边界</b><p>校验对外披露是否越出权利清单边界。</p></div><span class="rein-tag">缰绳</span></div>
-      <div class="rein"><div><b>表达偏好校准</b><p>对齐专家的语气、结构与用词偏好。</p></div><span class="rein-tag">缰绳</span></div>
+    <div class="rein-card ${state.expandedReins['r1'] ? 'expanded' : ''}" data-rein="r1">
+      <div class="rein-head">
+        <div><b>战略意图转译</b><p>把高层意图转成项目边界和停止条件</p></div>
+        <div class="rein-meta"><span class="rein-source-tag">23 条语料</span><span class="rein-confidence">置信度 92%</span><span class="rein-toggle">▾</span></div>
+      </div>
+      <div class="rein-body">
+        <div class="rein-rule"><b>规则 1：</b>高层口头意图必须转译为书面项目边界，不得仅凭记忆推进。</div>
+        <div class="rein-rule"><b>规则 2：</b>必须明确停止条件——什么情况下不再推进，并回传真人确认。</div>
+        <div class="rein-rule"><b>规则 3：</b>转译结果需与历史战略复盘对齐，发现冲突立即上报。</div>
+      </div>
     </div>
-    <div class="card twin-panel">
-      <div class="card-title">专属 Agent 群</div>
-      <div class="agent-squad"><b>市场客户 Agent</b><p>负责客户洞察与市场研判。</p></div>
-      <div class="agent-squad"><b>内容传播 Agent</b><p>负责内容生产与传播策略。</p></div>
-      <div class="agent-squad"><b>项目定义 Agent</b><p>负责任务拆解与定义。</p></div>
-      <div class="agent-squad"><b>权利边界 Agent</b><p>负责边界校验与风险预警。</p></div>
+    <div class="rein-card ${state.expandedReins['r2'] ? 'expanded' : ''}" data-rein="r2">
+      <div class="rein-head">
+        <div><b>产业内容判断</b><p>判断 IP / 资源 / 产品 / 合作方的真实关系</p></div>
+        <div class="rein-meta"><span class="rein-source-tag">45 条语料</span><span class="rein-confidence">置信度 88%</span><span class="rein-toggle">▾</span></div>
+      </div>
+      <div class="rein-body">
+        <div class="rein-rule"><b>规则 1：</b>IP / 资源 / 产品 / 合作方关系需基于事实判断，不得臆测。</div>
+        <div class="rein-rule"><b>规则 2：</b>区分战略级合作与战术级合作，影响范围不同处理方式不同。</div>
+        <div class="rein-rule"><b>规则 3：</b>内容生产前需通过产业逻辑校验，不符合则打回重做。</div>
+      </div>
+    </div>
+    <div class="rein-card ${state.expandedReins['r3'] ? 'expanded' : ''}" data-rein="r3">
+      <div class="rein-head">
+        <div><b>证据与风险边界</b><p>区分事实 / 观点 / 假设，未确认不包装成结论</p></div>
+        <div class="rein-meta"><span class="rein-source-tag">31 条语料</span><span class="rein-confidence">置信度 95%</span><span class="rein-toggle">▾</span></div>
+      </div>
+      <div class="rein-body">
+        <div class="rein-rule"><b>规则 1：</b>严格区分事实 / 观点 / 假设三类信息，标注清晰。</div>
+        <div class="rein-rule"><b>规则 2：</b>未确认信息不得包装成结论，必须标注"待确认"。</div>
+        <div class="rein-rule"><b>规则 3：</b>对外披露需符合权利清单边界，越界内容自动拦截。</div>
+      </div>
+    </div>
+    <div class="rein-card ${state.expandedReins['r4'] ? 'expanded' : ''}" data-rein="r4">
+      <div class="rein-head">
+        <div><b>表达偏好校准</b><p>对齐专家的语气、结构和用词</p></div>
+        <div class="rein-meta"><span class="rein-source-tag">18 条语料</span><span class="rein-confidence">置信度 85%</span><span class="rein-toggle">▾</span></div>
+      </div>
+      <div class="rein-body">
+        <div class="rein-rule"><b>规则 1：</b>对齐专家的语气——商务、克制，避免过度营销化表述。</div>
+        <div class="rein-rule"><b>规则 2：</b>结构偏好：先结论后依据，重要信息前置。</div>
+        <div class="rein-rule"><b>规则 3：</b>用词偏好：避免绝对化表述，保留必要弹性。</div>
+      </div>
     </div>
   </div>
 
+  <!-- d) 主动汇报对话区 -->
+  <div class="card twin-chat-card">
+    <div class="twin-chat-head">
+      <div>
+        <div class="card-title">分身主动汇报</div>
+        <p>作为老板，数字分身应先来汇报情况，可实时保持对话。点击下方追问按钮与分身实时对话。</p>
+      </div>
+      <span class="badge">实时对话</span>
+    </div>
+    <div class="twin-chat-body" id="twinReportBody">
+      ${renderTwinReportMsgs()}
+      <div class="twin-chat-quick">
+        <button data-twask="risk" ${state.twinReportAsked.risk ? 'disabled style="opacity:.5"' : ''}>展开风险详情</button>
+        <button data-twask="progress" ${state.twinReportAsked.progress ? 'disabled style="opacity:.5"' : ''}>项目进度如何</button>
+        <button data-twask="opportunity" ${state.twinReportAsked.opportunity ? 'disabled style="opacity:.5"' : ''}>有什么新机会</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- e) 知识库分级管理 -->
+  <div class="card" style="padding:15px;margin-top:11px">
+    <div class="card-title">知识库分级管理</div>
+    <p class="card-sub" style="margin-top:4px">个人、项目、企业三级知识库分级可见，保障隐私与协同平衡。</p>
+    <div class="kb-grid">
+      <div class="card kb-card">
+        <div class="kb-icon lock">🔒</div>
+        <b>个人知识库</b>
+        <div class="kb-count">168 条</div>
+        <p>仅自己 + 授权分身可见</p>
+        <div class="kb-scope">授权范围：私人语料与复盘</div>
+      </div>
+      <div class="card kb-card">
+        <div class="kb-icon half">🔓</div>
+        <b>项目知识库</b>
+        <div class="kb-count">342 条</div>
+        <p>项目成员可见</p>
+        <div class="kb-scope">授权范围：项目内共享</div>
+      </div>
+      <div class="card kb-card">
+        <div class="kb-icon open">🌍</div>
+        <b>企业知识库</b>
+        <div class="kb-count">1206 条</div>
+        <p>全组织共享</p>
+        <div class="kb-scope">授权范围：组织级公开</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- f) 决策机制面板 -->
+  <div class="card" style="padding:15px;margin-top:11px">
+    <div class="card-title">分身决策机制</div>
+    <p class="card-sub" style="margin-top:4px">分身可在授权范围内独立决策，重大决策交真人确认。三级决策层级保障安全。</p>
+    <div class="decision-grid">
+      <div class="card decision-col green">
+        <div class="decision-light"><i></i>分身自主决策</div>
+        <div class="decision-count">已处理 23 项</div>
+        <div class="decision-item">预算 5 万以下采购</div>
+        <div class="decision-item">常规内容发布</div>
+        <div class="decision-item">日常会议安排</div>
+      </div>
+      <div class="card decision-col yellow">
+        <div class="decision-light"><i></i>需真人 Review</div>
+        <div class="decision-count">待 Review 3 项</div>
+        <div class="decision-item">项目方向调整</div>
+        <div class="decision-item">预算变更</div>
+        <div class="decision-item">对外承诺</div>
+      </div>
+      <div class="card decision-col red">
+        <div class="decision-light"><i></i>交洪总决策</div>
+        <div class="decision-count">待决策 2 项</div>
+        <div class="decision-item">战略级事项</div>
+        <div class="decision-item">跨板块协同</div>
+        <div class="decision-item">重大风险</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- g) 每日汇报3列 -->
   <div class="report-grid">
     <div class="card report-col" style="border-top:3px solid var(--red)">
       <div class="report-col-head"><b style="color:var(--red)">今日风险预警</b><span class="badge red">2</span></div>
@@ -746,19 +1062,128 @@ const views = {
     </div>
   </div>
 
+  <!-- h) 权限边界面板 -->
   <div class="card" style="padding:14px;margin-top:11px;display:grid;grid-template-columns:1fr 1fr;gap:14px">
     <div>
       <div class="card-title" style="color:var(--green)">数字分身可以做</div>
-      <p class="card-sub">在授权范围内：复用判断与表达偏好、产出初稿、调用职能 Agent、主动汇报风险与机会。</p>
+      <p class="card-sub">在授权范围内：复用判断与表达偏好、产出初稿、调用职能 Agent、主动汇报风险与机会、自主处理常规决策。</p>
     </div>
     <div>
       <div class="card-title" style="color:var(--red)">数字分身不能做</div>
-      <p class="card-sub">越界披露未授权信息、替真人拍板重大结论、修改已确认的正式版本。</p>
+      <p class="card-sub">越界披露未授权信息、替真人拍板重大结论、修改已确认的正式版本、绕过缰绳规则直接输出。</p>
     </div>
   </div>
 </div>`,
 
-  // ---------- 6. 项目协作 ----------
+  // ---------- 6. Agent协作室 ----------
+  chatroom: () => `
+<div class="view active">
+  <div class="page-head">
+    <div>
+      <h1>Agent协作室</h1>
+      <p>真人与 AI Agent 在同一个空间协作——自主对话、@提及、文件审阅。</p>
+    </div>
+    <span class="badge">6 位成员在线</span>
+  </div>
+
+  <div class="chatroom-grid">
+    <!-- 左：成员列表 -->
+    <div class="col">
+      <div class="col-head"><b>群聊成员</b><span>6 人</span></div>
+      <div class="member-list">
+        <div class="member-list-head">在线成员</div>
+        <div class="member">
+          <div class="member-avatar human">文</div>
+          <div><b>文化板块负责人</b><span>板块负责人</span></div>
+          <div class="member-right"><span class="member-status"></span><span class="role-tag">真人</span></div>
+        </div>
+        <div class="member">
+          <div class="member-avatar agent">洪</div>
+          <div><b>洪总战略分身</b><span>战略判断</span></div>
+          <div class="member-right"><span class="member-status"></span><span class="role-tag agent">Agent</span></div>
+        </div>
+        <div class="member">
+          <div class="member-avatar agent">参</div>
+          <div><b>参谋长</b><span>任务编排</span></div>
+          <div class="member-right"><span class="member-status"></span><span class="role-tag agent">Agent</span></div>
+        </div>
+        <div class="member">
+          <div class="member-avatar agent">市</div>
+          <div><b>市场 Agent</b><span>市场研判</span></div>
+          <div class="member-right"><span class="member-status"></span><span class="role-tag agent">Agent</span></div>
+        </div>
+        <div class="member">
+          <div class="member-avatar agent">内</div>
+          <div><b>内容 Agent</b><span>内容生产</span></div>
+          <div class="member-right"><span class="member-status"></span><span class="role-tag agent">Agent</span></div>
+        </div>
+        <div class="member">
+          <div class="member-avatar agent">权</div>
+          <div><b>权利 Agent</b><span>边界校验</span></div>
+          <div class="member-right"><span class="member-status"></span><span class="role-tag agent">Agent</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 中：聊天消息流 -->
+    <div class="col cr-chat">
+      <div class="cr-chat-head"><b>公司建制项目协作群</b><span>实时对话 · 文件审阅</span></div>
+      <div class="cr-msgs" id="crMsgs">
+        ${renderChatroomMsgs()}
+      </div>
+      <div class="cr-input">
+        <div class="cr-compose">
+          <textarea id="crInput" placeholder="输入消息，可 @提及某个 Agent…"></textarea>
+          <div class="cr-compose-actions">
+            <div class="cr-tools">
+              <button class="tool" id="mentionBtn">@ 提及</button>
+              <button class="tool" id="fileBtn">📎 文件</button>
+            </div>
+            <button class="btn gold" id="crSendBtn">发送</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 右：文件审阅面板 -->
+    <div class="col">
+      <div class="col-head"><b>文件审阅</b><span>V1 → V2 对比</span></div>
+      <div class="review-panel">
+        <div class="review-head"><b>公司建制PPT · 修改对比</b><span class="badge amber">2 处修改</span></div>
+
+        <div class="diff-block">
+          <div class="diff-head"><b>第 3 页 · 合作方披露</b><span>权利Agent 标注</span></div>
+          <div class="diff-line removed"><span class="lbl">V1</span>与 XX 传媒达成深度战略合作</div>
+          <div class="diff-line added"><span class="lbl">V2</span>与战略合作方推进联合项目</div>
+        </div>
+
+        <div class="diff-block">
+          <div class="diff-head"><b>第 7 页 · 财务数据</b><span>权利Agent 标注</span></div>
+          <div class="diff-line removed"><span class="lbl">V1</span>2025 年营收达 1.2 亿元</div>
+          <div class="diff-line added"><span class="lbl">V2</span>经营业绩稳步增长</div>
+        </div>
+
+        <div class="review-comment">
+          <b>权利Agent 审阅意见</b>
+          <p>2 处越界已修正：合作方名称改为泛化表述，财务数据改为定性描述，符合权利清单边界。</p>
+          <small>14:19 · 已校验通过</small>
+        </div>
+        <div class="review-comment">
+          <b>参谋长 审阅意见</b>
+          <p>V2 逻辑完整，建制主线清晰，建议通过审阅进入正式版本。</p>
+          <small>14:20 · 推荐通过</small>
+        </div>
+
+        <div class="review-actions">
+          <button class="btn" id="reviewModifyBtn">继续修改</button>
+          <button class="btn primary" id="reviewPassBtn">通过审阅</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>`,
+
+  // ---------- 7. 项目协作 ----------
   project: () => `
 <div class="view active">
   <div class="page-head">
@@ -833,7 +1258,7 @@ const views = {
   </div>
 </div>`,
 
-  // ---------- 7. 成果中心 ----------
+  // ---------- 8. 成果中心 ----------
   results: () => `
 <div class="view active">
   <div class="page-head">
@@ -869,7 +1294,7 @@ const views = {
   </div>
 </div>`,
 
-  // ---------- 8. 管理驾驶舱 ----------
+  // ---------- 9. 管理驾驶舱 ----------
   cockpit: () => `
 <div class="view active">
   <div class="page-head">
@@ -919,6 +1344,50 @@ const views = {
   </div>
 </div>`
 };
+
+// ===== 渲染数字分身页主动汇报消息 =====
+function renderTwinReportMsgs() {
+  // 初始两条分身消息
+  const initMsgs = [
+    { text: '洪总，今日整体运行正常。文化板块公司建制 PPT 已完成 V2 版本，3 项待确认信息已标注。' },
+    { text: '需要您关注：1. 权利边界清单超 24h 未确认，将影响方案推进；2. 敦煌公益基金建议进入机会池跟踪。' }
+  ];
+  let html = '';
+  // 初始消息
+  initMsgs.forEach(m => {
+    html += '<div class="twin-chat-msg"><div class="twin-chat-avatar">分</div><div class="twin-chat-bubble">' + escapeHtml(m.text).replace(/\n/g, '<br>') + '</div></div>';
+  });
+  // 已追问的消息
+  state.twinReportMsgs.forEach(m => {
+    if (m.type === 'user') {
+      html += '<div class="twin-chat-msg" style="flex-direction:row-reverse"><div class="twin-chat-avatar" style="background:linear-gradient(135deg,var(--navy),var(--navy3));color:#fff">我</div><div class="twin-chat-bubble" style="background:#fff8e9;border-color:#e8d09e;border-radius:12px 5px 12px 12px">' + escapeHtml(m.text) + '</div></div>';
+    } else {
+      html += '<div class="twin-chat-msg"><div class="twin-chat-avatar">分</div><div class="twin-chat-bubble">' + escapeHtml(m.text).replace(/\n/g, '<br>') + '</div></div>';
+    }
+  });
+  return html;
+}
+
+// ===== 渲染 Agent协作室消息 =====
+function renderChatroomMsgs() {
+  let html = '';
+  const allMsgs = initChatroomMsgs.concat(state.chatroomMsgs);
+  allMsgs.forEach(m => {
+    const isSelf = m.who === 'human';
+    const avatarChar = isSelf ? '文' : m.name.charAt(0);
+    let body = '<div class="cr-msg ' + (isSelf ? 'self' : '') + '">';
+    body += '<div class="cr-msg-avatar ' + m.who + '">' + avatarChar + '</div>';
+    body += '<div class="cr-msg-body">';
+    body += '<div class="cr-msg-meta">' + m.name + ' · ' + m.time + '</div>';
+    body += '<div class="cr-msg-bubble">' + m.text.replace(/\n/g, '<br>');
+    if (m.file) {
+      body += '<div class="file-card"><div class="doc">' + m.file.type + '</div><div><b>' + m.file.name + '</b><small>' + m.file.meta + '</small></div><button class="mini">查看</button></div>';
+    }
+    body += '</div></div></div>';
+    html += body;
+  });
+  return html;
+}
 
 // ===== 渲染视图 =====
 function renderView(view) {
@@ -1008,20 +1477,27 @@ function finishRecord() {
   const area = document.getElementById('mattersArea');
   if (area) area.style.display = '';
   showToast('AI 正在整理会议语料，已识别 3 项事项');
-  // 滚动到事项区
   if (area) area.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 }
 
-// ===== AI 对话 =====
+// ===== AI 对话（任务执行）=====
 function userMsg(text) {
   return '<div class="msg user"><div class="who">我</div><div class="bubble">' + escapeHtml(text) + '</div></div>';
 }
 
 function aiReply(text) {
-  const preview = text.length > 12 ? text.slice(0, 12) + '…' : text;
-  return '<div class="msg"><div class="who">AI 主管</div><div class="bubble">已根据「' + escapeHtml(preview) + '」调用能力并整理成果。' +
-    '<div class="run"><b>调用能力：' + (state.chatMode === 'fast' ? '产业专家分身 · 内容传播 Agent' : '洪总战略分身 · 产业专家分身 · 内容传播 Agent') + '</b><span>已完成</span></div>' +
-    '<div class="artifact"><div class="doc">DOC</div><div><b>品牌合作方案 V1</b><small>已基于权利清单边界生成初稿</small></div><button class="mini">查看</button></div></div></div>';
+  if (state.chatMode === 'fast') {
+    // 极速模式：简短直接，调用1个能力
+    return '<div class="msg"><div class="who">AI 主管</div><div class="bubble">已快速整理。' + escapeHtml(text) + ' 的核心要点已列出。' +
+      '<div class="run"><b>调用能力：内容传播 Agent</b><span>已完成</span></div>' +
+      '<div class="artifact"><div class="doc">DOC</div><div><b>要点速览</b><small>1 个能力快速产出</small></div><button class="mini">查看</button></div></div></div>';
+  } else {
+    // 深度模式：详细，调用多个能力，包含分析过程
+    return '<div class="msg"><div class="who">AI 主管</div><div class="bubble">已深度分析完成。' + escapeHtml(text) + ' 的处理如下：' +
+      '<div class="analysis"><b>分析过程</b><p>1. 洪总战略分身判断：对外呈现需突出公司建制逻辑，与 06-16 会议意图一致<br>2. 缰绳校验：触发「战略意图转译」「证据与风险边界」2 条缰绳，均通过<br>3. 多 Agent 协作：产业专家分身提供内容判断 → 内容传播 Agent 生成 → 权利边界 Agent 校验</p></div>' +
+      '<div class="run"><b>调用能力：洪总战略分身 · 产业专家分身 · 内容传播 Agent · 权利边界 Agent</b><span>已完成</span></div>' +
+      '<div class="artifact"><div class="doc">DOC</div><div><b>品牌合作方案 V1</b><small>已基于权利清单边界生成，含分析过程</small></div><button class="mini">查看</button></div></div></div>';
+  }
 }
 
 function sendChat() {
@@ -1037,44 +1513,199 @@ function sendChat() {
   setTimeout(() => {
     chat.insertAdjacentHTML('beforeend', aiReply(text));
     chat.scrollTop = chat.scrollHeight;
+    // 深度模式下刷新右栏缰绳校验区显示
+    if (state.chatMode === 'deep') {
+      showToast('深度模式：已触发 4 条缰绳规则，2 项成果待确认');
+    }
   }, 1000);
+}
+
+// ===== 分身汇报模态对话框（首页）=====
+function openTwinModal() {
+  // 重置模态对话
+  state.twinModalMsgs = [];
+  modalChat.innerHTML = '';
+  // 分身发送第一条消息
+  appendModalMsg('agent', '洪总，今日整体运行正常，有 2 项需要您关注的事项：1. 权利边界清单超 24h 未确认；2. 品牌合作方案有 1 处披露待复核。可点击下方按钮追问。');
+  twinModal.classList.add('show');
+}
+
+function appendModalMsg(type, text) {
+  if (type === 'agent') {
+    modalChat.insertAdjacentHTML('beforeend',
+      '<div class="twin-chat-msg"><div class="twin-chat-avatar">分</div><div class="twin-chat-bubble">' + escapeHtml(text).replace(/\n/g, '<br>') + '</div></div>');
+  } else {
+    modalChat.insertAdjacentHTML('beforeend',
+      '<div class="twin-chat-msg" style="flex-direction:row-reverse"><div class="twin-chat-avatar" style="background:linear-gradient(135deg,var(--navy),var(--navy3));color:#fff">我</div><div class="twin-chat-bubble" style="background:#fff8e9;border-color:#e8d09e;border-radius:12px 5px 12px 12px">' + escapeHtml(text) + '</div></div>');
+  }
+  modalChat.scrollTop = modalChat.scrollHeight;
+}
+
+function modalAsk(key) {
+  const labels = { risk: '展开说说风险', progress: '项目进度如何', opportunity: '有什么新机会' };
+  appendModalMsg('user', labels[key]);
+  // 模拟分身思考延迟
+  setTimeout(() => {
+    appendModalMsg('agent', modalReplies[key]);
+  }, 600);
+}
+
+// 模态追问按钮事件
+document.getElementById('modalQuick').addEventListener('click', e => {
+  const btn = e.target.closest('button[data-ask]');
+  if (!btn) return;
+  modalAsk(btn.dataset.ask);
+});
+
+// 模态关闭
+modalClose.addEventListener('click', () => twinModal.classList.remove('show'));
+twinModal.addEventListener('click', e => {
+  if (e.target === twinModal) twinModal.classList.remove('show');
+});
+
+// ===== 数字分身页主动汇报追问 =====
+function twinReportAsk(key) {
+  if (state.twinReportAsked[key]) return;
+  const labels = { risk: '展开风险详情', progress: '项目进度如何', opportunity: '有什么新机会' };
+  state.twinReportMsgs.push({ type: 'user', text: labels[key] });
+  // 重新渲染消息区（不含按钮）
+  const body = document.getElementById('twinReportBody');
+  if (!body) return;
+  // 先渲染用户消息
+  body.innerHTML = renderTwinReportMsgs();
+  body.scrollTop = body.scrollHeight;
+  // 模拟分身回复延迟
+  setTimeout(() => {
+    state.twinReportMsgs.push({ type: 'agent', text: twinReportReplies[key] });
+    state.twinReportAsked[key] = true;
+    body.innerHTML = renderTwinReportMsgs() + renderTwinQuickBtns();
+    body.scrollTop = body.scrollHeight;
+  }, 600);
+}
+
+function renderTwinQuickBtns() {
+  return '<div class="twin-chat-quick">' +
+    '<button data-twask="risk" ' + (state.twinReportAsked.risk ? 'disabled style="opacity:.5"' : '') + '>展开风险详情</button>' +
+    '<button data-twask="progress" ' + (state.twinReportAsked.progress ? 'disabled style="opacity:.5"' : '') + '>项目进度如何</button>' +
+    '<button data-twask="opportunity" ' + (state.twinReportAsked.opportunity ? 'disabled style="opacity:.5"' : '') + '>有什么新机会</button>' +
+    '</div>';
+}
+
+// ===== 缰绳展开/折叠 =====
+function toggleRein(key) {
+  state.expandedReins[key] = !state.expandedReins[key];
+  const card = content.querySelector('.rein-card[data-rein="' + key + '"]');
+  if (card) card.classList.toggle('expanded', state.expandedReins[key]);
+}
+
+// ===== Agent协作室 =====
+function sendChatroomMsg() {
+  const input = document.getElementById('crInput');
+  const msgs = document.getElementById('crMsgs');
+  if (!input || !msgs) return;
+  const text = input.value.trim();
+  if (!text) { showToast('请输入消息内容'); return; }
+  const now = new Date();
+  const time = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+  // 真人消息
+  state.chatroomMsgs.push({ who: 'human', name: '文化板块负责人', text: text, time: time });
+  msgs.innerHTML = renderChatroomMsgs();
+  msgs.scrollTop = msgs.scrollHeight;
+  input.value = '';
+  showToast('消息已发送，Agent 正在思考…');
+  // 模拟参谋长回复
+  setTimeout(() => {
+    let reply = '';
+    if (text.indexOf('@权利') >= 0 || text.indexOf('权利') >= 0 || text.indexOf('边界') >= 0) {
+      reply = '已校验权利边界，当前内容符合权利清单 v3，无越界风险。如需调整边界请先更新清单。';
+      state.chatroomMsgs.push({ who: 'agent', name: '权利Agent', text: reply, time: time });
+    } else if (text.indexOf('@内容') >= 0 || text.indexOf('内容') >= 0) {
+      reply = '内容生产已就绪，可基于现有主线快速生成。请确认目标篇幅与重点。';
+      state.chatroomMsgs.push({ who: 'agent', name: '内容Agent', text: reply, time: time });
+    } else {
+      reply = '收到，我来编排。需要调用：1.语料解析 2.权利边界检查 3.内容生成。完成后同步文件到审阅面板。';
+      state.chatroomMsgs.push({ who: 'agent', name: '参谋长', text: reply, time: time });
+    }
+    msgs.innerHTML = renderChatroomMsgs();
+    msgs.scrollTop = msgs.scrollHeight;
+  }, 900);
+}
+
+// @提及插入
+function insertMention() {
+  const input = document.getElementById('crInput');
+  if (!input) return;
+  const start = input.selectionStart;
+  const end = input.selectionEnd;
+  const val = input.value;
+  input.value = val.slice(0, start) + '@' + val.slice(end);
+  input.focus();
+  input.selectionStart = input.selectionEnd = start + 1;
+  showToast('已插入 @，输入成员名后空格完成提及');
 }
 
 // ===== 全局事件委托（内容区点击）=====
 content.addEventListener('click', e => {
-  // 1. 听分身汇报（先于 data-go 处理）
+  // 1. 听分身汇报（首页模态）
   if (e.target.closest('#twinReportBtn')) {
-    renderView('twin');
-    showToast('数字分身开始汇报今日情况');
+    openTwinModal();
     return;
   }
-  // 2. 跳转：data-go
+  // 2. 缰绳展开/折叠
+  const reinCard = e.target.closest('.rein-card[data-rein]');
+  if (reinCard) {
+    toggleRein(reinCard.dataset.rein);
+    return;
+  }
+  // 3. 数字分身页主动汇报追问
+  const twaskBtn = e.target.closest('button[data-twask]');
+  if (twaskBtn) {
+    twinReportAsk(twaskBtn.dataset.twask);
+    return;
+  }
+  // 4. 跳转：data-go
   const go = e.target.closest('[data-go]');
   if (go) { renderView(go.dataset.go); return; }
-  // 3. 录音按钮（开始 / 停止）
+  // 5. 录音按钮（开始 / 停止）
   if (e.target.closest('#recordBtn')) {
     state.recording ? stopRecordOnly() : startRecord();
     return;
   }
-  // 4. 结束并整理
+  // 6. 结束并整理
   if (e.target.closest('#finishBtn')) { finishRecord(); return; }
-  // 5. 发送
+  // 7. 任务执行发送
   if (e.target.closest('#sendBtn')) { sendChat(); return; }
-  // 6. 极速 / 深度模式切换
+  // 8. 极速 / 深度模式切换
   const modeBtn = e.target.closest('.mode-btn');
   if (modeBtn) {
     state.chatMode = modeBtn.dataset.mode;
     content.querySelectorAll('.mode-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === state.chatMode));
-    showToast(state.chatMode === 'fast' ? '已切换极速模式' : '已切换深度模式');
+    showToast(state.chatMode === 'fast' ? '已切换极速模式：简短直接，调用 1 个能力' : '已切换深度模式：详细分析，调用多能力');
+    // 重新渲染右栏以更新缰绳校验显示
+    renderView('workbench');
     return;
   }
+  // 9. Agent协作室发送
+  if (e.target.closest('#crSendBtn')) { sendChatroomMsg(); return; }
+  // 10. @提及
+  if (e.target.closest('#mentionBtn')) { insertMention(); return; }
+  // 11. 文件上传按钮
+  if (e.target.closest('#fileBtn')) { showToast('文件上传功能：选择文件后同步至审阅面板'); return; }
+  // 12. 文件审阅按钮
+  if (e.target.closest('#reviewPassBtn')) { showToast('已通过审阅，V2 转为正式版本'); return; }
+  if (e.target.closest('#reviewModifyBtn')) { showToast('已标记继续修改，已通知参谋长 Agent'); return; }
 });
 
-// composer 回车发送
+// composer 回车发送（任务执行）
 content.addEventListener('keydown', e => {
   if (e.target.id === 'composer' && e.key === 'Enter' && !e.shiftKey) {
     e.preventDefault();
     sendChat();
+  }
+  // Agent协作室回车发送
+  if (e.target.id === 'crInput' && e.key === 'Enter' && !e.shiftKey) {
+    e.preventDefault();
+    sendChatroomMsg();
   }
 });
 
